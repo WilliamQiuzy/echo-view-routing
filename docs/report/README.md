@@ -6,7 +6,7 @@ This folder is for the members of the project who write its report. It gathers w
 |---|---|
 | [FINAL_MODEL.md](FINAL_MODEL.md) | which model is the final one, where its code and weights are, its headline results, why it was kept, and the limits a report has to state |
 | [TRAINING_LOG.md](TRAINING_LOG.md), [training_log.csv](training_log.csv) | loss and training accuracy of the three training stages, for each of the three seeds |
-| [MIMIC_MODEL_COMPARISON.md](MIMIC_MODEL_COMPARISON.md), [mimic_model_comparison.csv](mimic_model_comparison.csv) | how the project's models agree with another classifier's view table on MIMIC-IV-Echo: the three stages, the other recipes that were tried, streams, and the published system class by class |
+| [MIMIC_MODEL_COMPARISON.md](MIMIC_MODEL_COMPARISON.md), [mimic_model_comparison.csv](mimic_model_comparison.csv) | how the project's models agree with another classifier's view table on MIMIC-IV-Echo: the three stages, the other recipes that were tried, streams, the published system class by class, and that table as a whole set against the published system |
 
 ## Where the rest is
 

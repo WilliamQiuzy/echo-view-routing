@@ -12,7 +12,7 @@ The numbers of this document were produced by the project's research code on a c
   - *Development patients*: 3,105 in-scope recordings of 369 patients, 2,414 of them in the three standard classes. These recordings were the yardstick of the rule that chose the recipe of stage 3: among the recipes that were eligible on EV9V the highest agreement here was to win. In the end stage 3 alone was eligible.
   - *Earlier held-out patients*: 8,033 in-scope recordings of 866 patients, 6,393 in the three standard classes. They were read once for the chosen recipe on 2026-11-12. The level of stage 2 on them was known before, and they were read again in the next round, before the three seeds were chosen to run as one system.
   - *New patients*: 9,341 in-scope recordings of 1,001 patients, 7,388 in the three standard classes. They played no part in any choice. The published system and its decoder were fixed before they were read, once, on 2026-11-13. These are the two MIMIC rows of the README.
-- **Intervals** are 95%, with whole patients drawn 2,000 times. Most cells without an interval have none in the result files. The exceptions are left out to keep the text readable: in table 3a the result files hold intervals for the single seeds and for the means of the seeds of stage 2, stage 2 with matched grey levels, stage 3, E1 and D1; they hold intervals for the single seeds of the earlier held-out patients that the last section quotes; and a number that is repeated from another table has its interval there (the numbers of the last section).
+- **Intervals** are 95%, with whole patients drawn 2,000 times. Most cells without an interval have none in the result files. The exceptions are left out to keep the text readable: in table 3a the result files hold intervals for the single seeds and for the means of the seeds of stage 2, stage 2 with matched grey levels, stage 3, E1 and D1; they hold intervals for the single seeds of the earlier held-out patients that the last section quotes; and a number that is repeated from another table has its interval there (the last column of table 5c for the six in-scope classes, which is table 5b, and the numbers of the last section).
 - **The published system** is the three seeds of stage 3 with their probabilities averaged (identifier `C2_ens_v1`, release 1.3.1).
 
 ## The systems
@@ -153,6 +153,64 @@ The three seeds give one view on 97.5 [97.1, 97.8]% of these recordings.
 | PSAX_zAV | 12 | 681 | 5 | 9 | 3 |
 | A4C_RV_focused | 2 | 26 | 646 | 139 | 17 |
 
+## 4. The other classifier's table against the published system on everything that was processed
+
+The published system was run on 37,152 recordings of the table, in scope and out of scope (2026-11-13). The table has 170,748 rows in all. The new patients of sections 1 to 3 are not among these recordings. The development patients are, so the first row is not a number from unseen patients.
+
+**Table 5a. Counts and agreement.** "Same view" is the share of all in-scope recordings, which is another measure than the mean over three classes. "Patients" counts every patient with a processed recording; 369 of the 372 development patients and 866 of the 873 earlier held-out patients have in-scope recordings.
+
+| Group | Recordings | Patients | In scope | Out of scope | Same view, all in-scope recordings (%) | with A5C counted as A4C (%) | Mean over the three standard classes (%) | Seeds agree, in scope (%) | Seeds agree, out of scope (%) | AUROC of the probability, in scope against out of scope |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all recordings processed | 37,152 | 1,245 | 12,013 | 25,139 | 93.6 [93.1, 94.1] | 96.5 [96.1, 96.9] | 95.1 | 96.6 | 89.2 | 0.649 |
+| development patients | 9,600 | 372 | 3,105 | 6,495 | 93.9 [93.0, 94.9] | 96.6 [95.9, 97.3] | 95.9 | 96.5 | 89.0 | 0.652 |
+| earlier held-out patients | 24,748 | 873 | 8,033 | 16,715 | 93.6 [92.9, 94.1] | 96.5 [96.1, 97.0] | 94.8 | 96.7 | 89.5 | 0.648 |
+
+The second and third rows do not add up to the first. The first also holds 2,804 recordings (875 in scope) of development patients that lie later in the table.
+
+**Table 5b. All recordings processed, by class of the table.**
+
+| Class of the other classifier's table | Recordings | Same view (%) | with A5C counted as A4C (%) |
+|---|---|---|---|
+| PLAX_LV | 4,106 | 95.6 [94.9, 96.3] | 95.6 [94.9, 96.3] |
+| PLAX_zAV | 506 | 90.9 [88.2, 93.6] | 90.9 [88.2, 93.6] |
+| PSAX_non_zAV | 2,122 | 96.4 [95.4, 97.3] | 96.4 [95.4, 97.3] |
+| PSAX_zAV | 934 | 95.2 [93.5, 96.7] | 95.2 [93.5, 96.7] |
+| A4C_general | 3,276 | 93.3 [92.2, 94.2] | 99.4 [99.1, 99.7] |
+| A4C_RV_focused | 1,069 | 81.0 [78.3, 83.6] | 94.9 [93.5, 96.3] |
+
+**Table 5c. All recordings processed: the table's eleven classes against the published system's five views (counts).** The system has no way to decline, so every out-of-scope recording gets one of the five views.
+
+| Class of the other classifier's table | Recordings | PLAX | PSAX | A4C | A5C | SC4C | Most often read as |
+|---|---|---|---|---|---|---|---|
+| PLAX_LV | 4,106 | 3,927 | 48 | 49 | 8 | 74 | PLAX, 96% |
+| PLAX_zAV | 506 | 460 | 17 | 1 | 22 | 6 | PLAX, 91% |
+| PSAX_non_zAV | 2,122 | 33 | 2,045 | 11 | 7 | 26 | PSAX, 96% |
+| PSAX_zAV | 934 | 15 | 889 | 12 | 10 | 8 | PSAX, 95% |
+| A4C_general | 3,276 | 5 | 7 | 3,055 | 202 | 7 | A4C, 93% |
+| A4C_RV_focused | 1,069 | 4 | 29 | 866 | 149 | 21 | A4C, 81% |
+| A2C | 3,703 | 35 | 192 | 3,385 | 74 | 17 | A4C, 91% |
+| A3C | 3,599 | 212 | 57 | 930 | 2,380 | 20 | A5C, 66% |
+| liver | 1,875 | 23 | 384 | 267 | 16 | 1,185 | SC4C, 63% |
+| contrast | 41 | 7 | 21 | 12 | 0 | 1 | PSAX, 51% |
+| others | 15,921 | 2,192 | 9,889 | 797 | 197 | 2,846 | PSAX, 62% |
+
+**Table 5d. All in-scope recordings processed: agreement by how sure each model is.** The ranges of the two models differ at the top: the published system's probability never reaches 0.99.
+
+| Probability of | Range | In-scope recordings | Same view (%) | with A5C counted as A4C (%) |
+|---|---|---|---|---|
+| the other classifier's probability | 0.00 to 0.50 | 885 | 75.4 | 82.7 |
+| the other classifier's probability | 0.50 to 0.70 | 1,918 | 86.4 | 92.9 |
+| the other classifier's probability | 0.70 to 0.90 | 2,508 | 93.1 | 96.9 |
+| the other classifier's probability | 0.90 to 0.99 | 3,225 | 97.3 | 98.9 |
+| the other classifier's probability | 0.99 to 1.00 | 3,477 | 99.1 | 99.5 |
+| the published system's probability | 0.00 to 0.50 | 249 | 46.6 | 57.8 |
+| the published system's probability | 0.50 to 0.70 | 738 | 67.3 | 84.0 |
+| the published system's probability | 0.70 to 0.90 | 2,387 | 90.8 | 95.9 |
+| the published system's probability | 0.90 to 0.95 | 3,268 | 96.0 | 97.7 |
+| the published system's probability | 0.95 to 1.00 | 5,371 | 99.1 | 99.5 |
+
+The published system's median probability is 0.945 on in-scope recordings and 0.903 on out-of-scope recordings. Its probability does not tell the two apart well (the AUROC of table 5a).
+
 ## What these tables support, and what they do not
 
 - Stage 3 agrees with the other classifier far more often than stage 2 on another vendor's recordings: on the development patients and on the earlier held-out patients, and there in every seed. Stage 2 was not run on the new patients.
@@ -164,7 +222,6 @@ The three seeds give one view on 97.5 [97.1, 97.8]% of these recordings.
 
 ## Not in this document
 
-- The other classifier's table set against the published system on every recording that was processed, in scope and out of scope, with the views that the system gives to recordings outside its five.
 - E2 and the six models on the streams of the development patients and of the earlier held-out patients; four further recipes of the two rounds; the decoder study of the second round. They are in the reports of the two rounds in the project's research records, which are not public.
 - Stage 2 with matched grey levels and a 1.25 times wider crop: 93.7 [93.0, 94.4]% on the earlier held-out patients (mean of the seeds).
-- The first run of stage 2 on MIMIC, before the two rounds.
+- Recordings outside the five views, apart from tables 5a and 5c, and the first run of stage 2 on MIMIC, before the two rounds.

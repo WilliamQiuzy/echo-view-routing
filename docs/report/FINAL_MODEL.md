@@ -80,7 +80,7 @@ A rule that was committed beforehand compared single models and ensembles. The t
 - **The EV9V test benchmark is not an untouched test set.** The project scored models on it many times in its early development ([docs/EVALUATION.md](../EVALUATION.md), "The history of the test benchmark").
 - **Every MIMIC number is agreement between two models, not accuracy.** MIMIC-IV-Echo has no reader's view labels, and the other classifier has no A5C and no SC4C class.
 - **A mirrored image is a large loss.** On EV9V development data the segment F1 falls from 0.959 to 0.730, and `echoview classify` misreads 18 of 284 single recordings where it misreads 1 on unchanged frames.
-- **Five views only.** A recording of any other view is given one of the five, and the model's own probability does not tell such a recording apart.
+- **Five views only.** A recording of any other view is given one of the five, and the model's own probability does not tell such a recording apart. Table 5c of [MIMIC_MODEL_COMPARISON.md](MIMIC_MODEL_COMPARISON.md) shows which views the published system gives to MIMIC recordings whose class in the other classifier's table is none of the three views that the two models share. That table has no A5C and no SC4C class, so some of those recordings may show one of the five views.
 - **The weights fall under EchoPrime's Academic Software License.** They are for academic and nonprofit research, not for commercial use, and the project asks not to redistribute them.
 
 ## Citing
