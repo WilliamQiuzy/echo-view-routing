@@ -35,12 +35,12 @@ On the project's frozen EV9V test benchmark we scored four approaches from the l
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | EchoRouter | **0.909** | 0.985 | **91.4** | 93.7% | 9.4% | 0.934 | 0.937 | 0.153 | 98.1% | 0.956 | **95.0%** |
 | EchoViewCLIP | 0.867 | 0.989 | 89.0 | 92.9% | 11.2% | 0.851 | 0.953 | 0.183 | **98.9%** | **0.972** | 92.5% |
-| STFM | 0.859 | 0.971 | 88.1 | 92.9% | 12.0% | 0.812 | 0.879 | 0.252 | 98.2% | 0.960 | 87.5% |
-| ASFormer | 0.856 | 0.981 | 87.2 | 91.0% | **9.0%** | 0.869 | 0.942 | 0.013 | 98.2% | 0.956 | 77.5% |
+| STFM | 0.859 | 0.971 | 88.1 | 92.9% | 12.0% | 0.812 | 0.879 | 0.252 | 98.3% | 0.960 | 87.5% |
+| ASFormer | 0.856 | 0.981 | 87.2 | 91.0% | **9.0%** | 0.869 | 0.942 | 0.013 | 98.3% | 0.956 | 77.5% |
 | EchoPrime per frame | 0.496 | 0.743 | 54.9 | 89.6% | 12.1% | 0.357 | **0.974** | 0.017 | 97.9% | 0.943 | 67.5% |
 | EchoViewCLIP + decoder | 0.884 | **0.993** | 90.1 | 92.9% | 11.1% | 0.877 | 0.955 | 0.184 | 98.8% | 0.969 | 90.0% |
 | STFM + decoder | 0.865 | 0.972 | 88.4 | 91.7% | 12.8% | 0.808 | 0.844 | 0.283 | 98.1% | 0.957 | 87.5% |
-| ASFormer + decoder | 0.883 | 0.988 | 88.3 | 89.9% | 9.9% | **0.961** | 0.918 | 0.008 | 98.2% | 0.956 | 77.5% |
+| ASFormer + decoder | 0.883 | 0.988 | 88.3 | 89.9% | 9.9% | **0.961** | 0.918 | 0.008 | 98.3% | 0.956 | 77.5% |
 | EchoPrime + decoder | 0.851 | 0.988 | 85.0 | 88.3% | 11.9% | 0.945 | 0.900 | **0.005** | 97.9% | 0.943 | 67.5% |
 | EchoRouter, no decoder | 0.874 | 0.975 | 89.5 | **94.0%** | 9.1% | 0.848 | 0.955 | 0.163 | 98.4% | 0.960 | 92.5% |
 
@@ -145,7 +145,7 @@ All numbers are for the published weights (identifier `C2_ens_v1`).
 | EV9V frozen test benchmark, 800 single recordings | accuracy and macro-F1 of the view that most decoded samples carry | 98.1% and 0.956 |
 | EV9V development, selection half, 577 sequences, with `--uncertain` | samples that keep a view, and wrong samples among them | 92.1%, and 1.0% (0.6 to 1.5) against 3.0% without the option |
 | EV9V frozen test benchmark, 1,160 sequences, with `--uncertain` | samples that keep a view, and wrong samples among them | 94.5%, and 2.0% (1.4 to 2.8) against 3.6% without the option |
-| MIMIC-IV-Echo, 9,341 recordings of 1,001 patients (GE machines) | same view as another classifier's table | 95.8% (95.2 to 96.3) |
+| MIMIC-IV-Echo, 9,341 recordings of 1,001 patients (GE machines) | same view as another classifier's table, mean over its classes PLAX_LV, PSAX_non_zAV and A4C_general | 95.8% (95.2 to 96.3) |
 | MIMIC-IV-Echo, 1,139 streams of 988 of those patients | segment F1 at 50% overlap against that table | 0.882 (0.870 to 0.894) |
 
 - **The MIMIC rows are agreement between two models, not accuracy.** MIMIC-IV-Echo has no reader's view labels.

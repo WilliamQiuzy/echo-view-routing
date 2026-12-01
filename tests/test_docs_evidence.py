@@ -360,11 +360,12 @@ def test_the_read_for_classify_is_what_the_documents_say():
     assert (found["recordings"], found["errors"], found["units_drawn"], found["units_with_a_wrong_recording"]) == (800, 14, 125, 14)
     said(doc, "**The 14 wrong recordings lie in 14 of the 125 examinations.**")
 
-    def share(number: dict) -> str:
-        return f"{100 * number['value']:.1f}% [{100 * number['interval'][0]:.1f}, {100 * number['interval'][1]:.1f}]"
+    def share(number: dict) -> str:  # a tie of the last digit goes away from zero: 786 of 800 is 98.3%
+        low, high = number["interval"]
+        return f"{shown(number['value'], 1, scale=100.0)}% [{shown(low, 1, scale=100.0)}, {shown(high, 1, scale=100.0)}]"
 
     def plain(number: dict) -> str:
-        return f"{number['value']:.3f} [{number['interval'][0]:.3f}, {number['interval'][1]:.3f}]"
+        return f"{shown(number['value'])} [{shown(number['interval'][0])}, {shown(number['interval'][1])}]"
 
     def with_interval(number: dict, signed: bool = False) -> str:
         form = "+.3f" if signed else ".3f"

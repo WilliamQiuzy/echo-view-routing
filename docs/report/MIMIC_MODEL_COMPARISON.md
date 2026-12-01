@@ -13,7 +13,7 @@ The numbers of this document were produced by the project's research code on a c
   - *Earlier held-out patients*: 8,033 in-scope recordings of 866 patients, 6,393 in the three standard classes. They were read once for the chosen recipe on 2026-11-12. The level of stage 2 on them was known before, and they were read again in the next round, before the three seeds were chosen to run as one system.
   - *New patients*: 9,341 in-scope recordings of 1,001 patients, 7,388 in the three standard classes. They played no part in any choice. The published system and its decoder were fixed before they were read, once, on 2026-11-13. These are the two MIMIC rows of the README.
 - **Intervals** are 95%, with whole patients drawn 2,000 times. Most cells without an interval have none in the result files. The exceptions are left out to keep the text readable: in table 3a the result files hold intervals for the single seeds and for the means of the seeds of stage 2, stage 2 with matched grey levels, stage 3, E1 and D1; they hold intervals for the single seeds of the earlier held-out patients that the last section quotes; and a number that is repeated from another table has its interval there (the last column of table 5c for the six in-scope classes, which is table 5b, and the numbers of the last section).
-- **The published system** is the three seeds of stage 3 with their probabilities averaged (identifier `C2_ens_v1`, release 1.3.1).
+- **The published system** is the three seeds of stage 3 with their probabilities averaged (identifier `C2_ens_v1`).
 
 ## The systems
 

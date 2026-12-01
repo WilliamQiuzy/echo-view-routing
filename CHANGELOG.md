@@ -4,6 +4,10 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-01
+
+The model, its weights and its decoder are unchanged. This version adds one read of the test benchmark for `echoview classify`, studies on development data in four parts with the code and the training options they needed (`docs/ABLATIONS.md`), and a folder with what the project's report needs (`docs/report/`). Fifteen cells of the comparison tables were a tie of the last digit that had been rounded down, and are corrected: 786 of 800 is 98.3%, where 98.2% stood. No other number of release 1.3.1 changes.
+
 ### Added
 
 - `docs/EVALUATION.md`, "One read of the test benchmark for `classify`": the plan of one read that scores what `echoview classify` returns on the single recordings of the test benchmark, written before any of its numbers. `python -m echoview.evaluation.classify_read trial` holds the code to the development report without reading the test benchmark, and `read` makes the read. The code and the plan were reviewed before the plan was committed.
@@ -27,7 +31,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Read once (2026-11-26)
 
-- The frozen EV9V test benchmark for what `echoview classify` returns on its 800 single recordings, by the plan of `docs/EVALUATION.md`: `classify`'s rule is not shown to differ from the majority rule. The largest mean probability reads 786 recordings right, where the majority of the decoded samples, the rule of the published numbers, reads 785. Two recordings are read right only by the first rule and one only by the second. The system is less sure than it is right: the mean probability is 0.958, and the calibration error is 0.025. The 14 wrong recordings have a median probability of 0.65 and the right ones 0.98, and the three seeds agree on every wrong one. `classify`, `segment` and every published number are unchanged.
+- The frozen EV9V test benchmark for what `echoview classify` returns on its 800 single recordings, by the plan of `docs/EVALUATION.md`: `classify`'s rule is not shown to differ from the majority rule. The largest mean probability reads 786 recordings right, where the majority of the decoded samples, the rule of the published numbers, reads 785. Two recordings are read right only by the first rule and one only by the second. The system is less sure than it is right: the mean probability is 0.958, and the calibration error is 0.025. The 14 wrong recordings have a median probability of 0.65 and the right ones 0.98, and the three seeds agree on every wrong one. `classify`, `segment` and every published number are unchanged by this read.
 
 ### Changed
 
@@ -38,6 +42,8 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - `docs/ABLATIONS.md`, section 9, part 2: two cells of the tables of every number were corrected on 2026-11-28. They are ties of the last digit shown that the file stores a hair below the tie, and they had been rounded down: an Edit score of the stage-2 ensemble (+0.3 where +0.2 stood) and one end of an interval of the cut recall (+0.013 where +0.012 stood). `tools/write_ablation_results.py` now takes every number at twelve decimals before it rounds, so that a tie which the file stores a hair off itself is the tie, and it checks that this moves no other number that parts 2 and 3 print. Like the tool of part 4 it does not run under `python -O`, which would drop its checks.
 - Model card, "The MIMIC agreement came with stage 3": the two numbers for the stage-2 and stage-3 seeds on 8,033 held-out MIMIC recordings are now said to be what they are, the mean over three seeds of the agreement averaged over three classes of the other classifier's table, with their intervals. The sentence read as a share of the 8,033 recordings and named one stage-2 model. The numbers are unchanged.
 - README, model card and `docs/EVALUATION.md` give the number of `classify`'s rule on the test benchmark and what the read found about its probability, where they said that neither was measured there.
+- README, "How it compares", and `docs/COMPARISON.md`, sections 10 and 11: the accuracy of 786 of the 800 single recordings is given as 98.3% where 98.2% stood, for STFM, ASFormer and ASFormer with the decoder, and in `docs/COMPARISON.md` also for ASFormer with the released numbers and the third seed of EchoRouter: fifteen cells. 786 of 800 is 98.25%, a tie of the last digit that the formatting had rounded down. Every cell of the README's table and of the result tables of sections 10 and 11 was compared with `docs/comparison/addendum/test.json`, and no other cell differs from ordinary rounding. No comparison changes. The tables of development data and the sentences of the documents were not gone through in that way. The table of the read for `classify` in `docs/EVALUATION.md`, which is new in this release, gives 98.3% for the same count; on the main branch it had printed 98.2% until 2026-11-30.
+- README, "Results": the row of the MIMIC recordings says that its number is the mean over three classes of the other classifier's table, as the model card does. It is not a share of the 9,341 recordings.
 
 ## [1.3.1] - 2026-11-25
 

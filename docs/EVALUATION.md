@@ -81,6 +81,8 @@ pair streams    segment F1@50 0.9847 (95% interval 0.972 to 0.996)
 recordings      accuracy 0.9812 (95% interval 0.972 to 0.990)  macro-F1 0.9561 (95% interval 0.932 to 0.976)
 ```
 
+The command prints the stored numbers with Python's formatting. The accuracy is 785 of 800, which is 0.98125, and it appears as 0.9812.
+
 - **Metrics.** The same as in the development evaluation: segment F1 at 50% overlap pooled over the streams, and the recording-level decision by the majority of the decoded sample labels.
 - **Intervals.** A percentile bootstrap with 2,000 draws and a fixed seed (`echoview/evaluation/bootstrap.py`). Whole units are drawn again: examinations for the recording-level numbers, streams for segment F1.
 - **This is not an untouched test set.** Earlier rounds of the project were evaluated on this benchmark: its streams are the stream banks of the project's early development, and the four other approaches were scored on them then. The numbers of single seeds on it were known when the ensemble was chosen. The ensemble itself was chosen by a rule that reads development data only: the EV9V development halves, MIMIC-IV-Echo recordings of development patients with another classifier's labels, and CAMUS. No number of the test benchmark is in that rule. Read the numbers as a description of the system. "How the system was chosen" and "The history of the test benchmark" below give the details.
@@ -240,7 +242,9 @@ These rules are fixed now.
 | Rule | Right of 800 | Accuracy | Macro-F1 | Recall A4C | Recall A5C | Recall SC4C | A4C read as A5C | A5C read as A4C |
 |---|---|---|---|---|---|---|---|---|
 | Majority of the decoded samples (published) | 785 | 98.1% [97.1, 99.0] | 0.956 [0.929, 0.975] | 94.8% [91.5, 97.4] | 95.0% [88.6, 100.0] | 97.1% [90.0, 100.0] | 10 [5, 16] | 2 |
-| Largest mean probability (`classify`) | 786 | 98.2% [97.2, 99.1] | 0.959 [0.932, 0.977] | 95.2% [92.1, 97.7] | 95.0% [88.5, 100.0] | 97.1% [90.0, 100.0] | 9 [4, 15] | 2 |
+| Largest mean probability (`classify`) | 786 | 98.3% [97.2, 99.1] | 0.959 [0.932, 0.977] | 95.2% [92.1, 97.7] | 95.0% [88.5, 100.0] | 97.1% [90.0, 100.0] | 9 [4, 15] | 2 |
+
+On the main branch this table printed the accuracy of `classify`'s rule as 98.2% until 2026-11-30. It is 786 of 800, which is 98.25%: a tie of the last digit that the formatting had rounded down.
 
 Both rules read every recording of PLAX and of PSAX right. The 800 recordings by `classify`'s rule; a row is the reference view, a column the view that was given:
 

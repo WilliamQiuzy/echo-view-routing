@@ -2,6 +2,8 @@
 
 **Status: done. The test benchmark was read on 2026-11-24 (section 10), and a second time on the same day for two more rows (section 11).** With the project's decoder, EchoRouter is ahead of STFM and of EchoPrime's classifier on streams, and it is not shown to differ from EchoViewCLIP or from ASFormer. The first read left STFM and ASFormer unanswered; the addendum of section 11 answered them. Sections 1 to 8 are the plan. They were written, reviewed and committed before either stage, as commit `26571f5`. Stage A touches no test data: it lists the stored outputs, chooses decoder settings on development data and tries the code on the development benchmark. Its results go into section 9 and are committed. Stage B is one read of the test benchmark. Its results are in section 10.
 
+**Corrected on 2026-11-30.** Five rows read 786 of the 800 single recordings right, which is 98.25%: STFM, ASFormer, ASFormer with the decoder, ASFormer with the released numbers, and the third seed of EchoRouter. The tables of sections 10 and 11 printed that as 98.2%, a tie of the last digit that the formatting had rounded down. They now print 98.3%, in twelve cells. Every cell of the result tables of sections 10 and 11 was then compared with `comparison/addendum/test.json`: 1,014 cells in 18 tables. No other cell differs from ordinary rounding. The tables of development data and the sentences of this document were not gone through in that way.
+
 **Addendum, 2026-11-24: done.** Section 11 is the plan to answer the two comparisons that section 10 left open, for STFM and for ASFormer, and its result. The plan was committed before any of its numbers existed, as commit `c1e6252`, and its stage on development data before the second read, as commit `cc9c38b`.
 
 Words used here: a **piece** is a run of samples of the reference that come from one recording. A **segment** is a run of samples to which a system gives one view. A **cut** is a sample whose view, as a system gives it, differs from the view of the sample before it. A **stream** is several recordings joined into one sequence.
@@ -256,19 +258,19 @@ Bold marks the best value among the rows as published, with the project's decode
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | EchoRouter | as published | **0.909** | 0.985 | **91.4** | 93.7% | 9.4% | 0.934 | 0.937 | 0.153 | 98.1% | 0.956 | **95.0%** |
 | EchoViewCLIP | as published | 0.867 | 0.989 | 89.0 | 92.9% | 11.2% | 0.851 | 0.953 | 0.183 | **98.9%** | **0.972** | 92.5% |
-| STFM | as published | 0.859 | 0.971 | 88.1 | 92.9% | 12.0% | 0.812 | 0.879 | 0.252 | 98.2% | 0.960 | 87.5% |
-| ASFormer | as published | 0.856 | 0.981 | 87.2 | 91.0% | **9.0%** | 0.869 | 0.942 | 0.013 | 98.2% | 0.956 | 77.5% |
+| STFM | as published | 0.859 | 0.971 | 88.1 | 92.9% | 12.0% | 0.812 | 0.879 | 0.252 | 98.3% | 0.960 | 87.5% |
+| ASFormer | as published | 0.856 | 0.981 | 87.2 | 91.0% | **9.0%** | 0.869 | 0.942 | 0.013 | 98.3% | 0.956 | 77.5% |
 | EchoPrime per frame | as published | 0.496 | 0.743 | 54.9 | 89.6% | 12.1% | 0.357 | **0.974** | 0.017 | 97.9% | 0.943 | 67.5% |
 | EchoViewCLIP + decoder | with the project's decoder | 0.884 | **0.993** | 90.1 | 92.9% | 11.1% | 0.877 | 0.955 | 0.184 | 98.8% | 0.969 | 90.0% |
 | EchoPrime + decoder | with the project's decoder | 0.851 | 0.988 | 85.0 | 88.3% | 11.9% | **0.945** | 0.900 | **0.005** | 97.9% | 0.943 | 67.5% |
 | EchoRouter, no decoder | without the decoder | 0.874 | 0.975 | 89.5 | **94.0%** | 9.1% | 0.848 | 0.955 | 0.163 | 98.4% | 0.960 | 92.5% |
 | EchoViewCLIP + released numbers | released numbers carried over | 0.867 | 0.957 | 86.0 | 89.6% | 13.4% | 0.922 | 0.868 | 0.184 | 98.6% | 0.966 | 87.5% |
 | STFM + released numbers | released numbers carried over | 0.100 | 0.753 | 27.4 | 44.8% | 50.3% | 1.000 | 0.003 | 0.500 | 98.4% | 0.963 | 90.0% |
-| ASFormer + released numbers | released numbers carried over | 0.883 | 0.985 | 89.4 | 91.0% | 9.0% | 0.932 | 0.934 | 0.013 | 98.2% | 0.956 | 77.5% |
+| ASFormer + released numbers | released numbers carried over | 0.883 | 0.985 | 89.4 | 91.0% | 9.0% | 0.932 | 0.934 | 0.013 | 98.3% | 0.956 | 77.5% |
 | EchoPrime + released numbers | released numbers carried over | 0.829 | 0.966 | 84.9 | 89.6% | 11.0% | 0.816 | 0.958 | 0.016 | 97.6% | 0.937 | 65.0% |
 | EchoRouter seed 0 | one seed | 0.913 | 0.985 | 91.8 | 93.9% | 9.5% | 0.941 | 0.934 | 0.162 | 98.1% | 0.955 | 92.5% |
 | EchoRouter seed 1 | one seed | 0.916 | 0.981 | 91.7 | 93.9% | 9.2% | 0.942 | 0.937 | 0.148 | 98.0% | 0.953 | 92.5% |
-| EchoRouter seed 2 | one seed | 0.908 | 0.976 | 91.6 | 93.9% | 9.5% | 0.934 | 0.934 | 0.156 | 98.2% | 0.959 | 95.0% |
+| EchoRouter seed 2 | one seed | 0.908 | 0.976 | 91.6 | 93.9% | 9.5% | 0.934 | 0.934 | 0.156 | 98.3% | 0.959 | 95.0% |
 | Perfect on the 0.5 s grid | reference | 1.000 | 1.000 | 100.0 | 100.0% | 3.0% | 1.000 | 1.000 | 0.121 | 100.0% | 1.000 | 100.0% |
 
 - **The rows with the released numbers carried over** carry no sentence, as planned. For STFM the row shows why: the threshold was a quantile of EchoRouter's own scores, and on STFM's outputs it lets almost no cut through.
@@ -368,8 +370,8 @@ Bold marks the best value among the rows as published, with the project's decode
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | EchoRouter | 98.1% [97.1, 99.0] | 0.956 [0.929, 0.975] | 100.0% | 100.0% | 94.8% | 95.0% | 97.1% | 10 | 2 | 0.02 | – |
 | EchoViewCLIP | 98.9% [98.0, 99.6] | 0.972 [0.952, 0.988] | 100.0% | 100.0% | 97.8% | 92.5% | 97.1% | 5 | 3 | 0.10 | 4 and 10 |
-| STFM | 98.2% [97.3, 99.1] | 0.960 [0.933, 0.978] | 100.0% | 100.0% | 96.5% | 87.5% | 97.1% | 7 | 4 | 0.13 | 6 and 7 |
-| ASFormer | 98.2% [97.1, 99.2] | 0.956 [0.929, 0.978] | 100.0% | 99.5% | 98.7% | 77.5% | 97.1% | 2 | 9 | 0.14 | 8 and 9 |
+| STFM | 98.3% [97.3, 99.1] | 0.960 [0.933, 0.978] | 100.0% | 100.0% | 96.5% | 87.5% | 97.1% | 7 | 4 | 0.13 | 6 and 7 |
+| ASFormer | 98.3% [97.1, 99.2] | 0.956 [0.929, 0.978] | 100.0% | 99.5% | 98.7% | 77.5% | 97.1% | 2 | 9 | 0.14 | 8 and 9 |
 | EchoPrime per frame | 97.9% [96.2, 99.1] | 0.943 [0.907, 0.975] | 100.0% | 99.5% | 99.6% | 67.5% | 94.3% | 1 | 13 | 1.62 | 14 and 12 |
 | EchoViewCLIP + decoder | 98.8% [97.9, 99.5] | 0.969 [0.948, 0.986] | 100.0% | 100.0% | 97.8% | 90.0% | 97.1% | 5 | 4 | 0.09 | 4 and 9 |
 | EchoPrime + decoder | 97.9% [96.5, 99.0] | 0.943 [0.914, 0.971] | 100.0% | 99.5% | 99.6% | 67.5% | 94.3% | 1 | 13 | 0.04 | 13 and 11 |
@@ -499,10 +501,10 @@ Read on 2026-11-24 at 07:42 UTC with the code of commit `a98fccc`. The output of
 | Row | What it is | Segment F1 at 50%, multi | Segment F1 at 50%, pairs | Edit | Piece midpoint | Wrong samples | Cut precision | Cut recall | Cut distance (s) | Recordings: accuracy | Macro-F1 | A5C recall |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | EchoRouter | as published | 0.909 | 0.985 | 91.4 | 93.7% | 9.4% | 0.934 | 0.937 | 0.153 | 98.1% | 0.956 | 95.0% |
-| STFM | as published | 0.859 | 0.971 | 88.1 | 92.9% | 12.0% | 0.812 | 0.879 | 0.252 | 98.2% | 0.960 | 87.5% |
+| STFM | as published | 0.859 | 0.971 | 88.1 | 92.9% | 12.0% | 0.812 | 0.879 | 0.252 | 98.3% | 0.960 | 87.5% |
 | STFM + decoder | with the project's decoder | 0.865 | 0.972 | 88.4 | 91.7% | 12.8% | 0.808 | 0.844 | 0.283 | 98.1% | 0.957 | 87.5% |
-| ASFormer | as published | 0.856 | 0.981 | 87.2 | 91.0% | 9.0% | 0.869 | 0.942 | 0.013 | 98.2% | 0.956 | 77.5% |
-| ASFormer + decoder | with the project's decoder | 0.883 | 0.988 | 88.3 | 89.9% | 9.9% | 0.961 | 0.918 | 0.008 | 98.2% | 0.956 | 77.5% |
+| ASFormer | as published | 0.856 | 0.981 | 87.2 | 91.0% | 9.0% | 0.869 | 0.942 | 0.013 | 98.3% | 0.956 | 77.5% |
+| ASFormer + decoder | with the project's decoder | 0.883 | 0.988 | 88.3 | 89.9% | 9.9% | 0.961 | 0.918 | 0.008 | 98.3% | 0.956 | 77.5% |
 
 | Row | Segment F1 at 50%, multi | 95% interval by stream | 95% interval by examination |
 |---|---|---|---|
@@ -559,10 +561,10 @@ Single recordings:
 | Row | Accuracy | Macro-F1 | Recall PLAX | PSAX | A4C | A5C | SC4C | A4C read as A5C | A5C read as A4C | Label changes per recording | Read right only by EchoRouter and only by this row |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | EchoRouter | 98.1% [97.1, 99.0] | 0.956 [0.929, 0.975] | 100.0% | 100.0% | 94.8% | 95.0% | 97.1% | 10 | 2 | 0.02 | – |
-| STFM | 98.2% [97.3, 99.1] | 0.960 [0.933, 0.978] | 100.0% | 100.0% | 96.5% | 87.5% | 97.1% | 7 | 4 | 0.13 | 6 and 7 |
+| STFM | 98.3% [97.3, 99.1] | 0.960 [0.933, 0.978] | 100.0% | 100.0% | 96.5% | 87.5% | 97.1% | 7 | 4 | 0.13 | 6 and 7 |
 | STFM + decoder | 98.1% [97.1, 99.0] | 0.957 [0.929, 0.977] | 100.0% | 100.0% | 96.1% | 87.5% | 97.1% | 8 | 4 | 0.07 | 7 and 7 |
-| ASFormer | 98.2% [97.1, 99.2] | 0.956 [0.929, 0.978] | 100.0% | 99.5% | 98.7% | 77.5% | 97.1% | 2 | 9 | 0.14 | 8 and 9 |
-| ASFormer + decoder | 98.2% [97.1, 99.2] | 0.956 [0.929, 0.978] | 100.0% | 99.5% | 98.7% | 77.5% | 97.1% | 2 | 9 | 0.03 | 8 and 9 |
+| ASFormer | 98.3% [97.1, 99.2] | 0.956 [0.929, 0.978] | 100.0% | 99.5% | 98.7% | 77.5% | 97.1% | 2 | 9 | 0.14 | 8 and 9 |
+| ASFormer + decoder | 98.3% [97.1, 99.2] | 0.956 [0.929, 0.978] | 100.0% | 99.5% | 98.7% | 77.5% | 97.1% | 2 | 9 | 0.03 | 8 and 9 |
 
 **The best row, taken again (rule 6).** One mark of the table "Every row" of section 10 moves. The highest precision of the cuts is now ASFormer with the decoder (0.961); it was EchoPrime's classifier with the decoder (0.945). Every other best value stays where it was.
 

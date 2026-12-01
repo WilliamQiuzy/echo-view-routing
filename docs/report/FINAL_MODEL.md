@@ -1,6 +1,6 @@
 # The final model
 
-The project's final model is the published EchoRouter: release 1.3.1, weights `C2_ens_v1`. It has been the project's reference system since 2026-11-13, and its weights have not changed since release 1.0.0. The studies on development data of 2026-11-26 to 2026-11-28 ([docs/ABLATIONS.md](../ABLATIONS.md)) found no version that should replace it.
+The project's final model is the published EchoRouter with the weights `C2_ens_v1`. It has been the project's reference system since 2026-11-13, and its weights have not changed since release 1.0.0. The studies on development data of 2026-11-26 to 2026-11-28 ([docs/ABLATIONS.md](../ABLATIONS.md)) found no version that should replace it.
 
 ## What it is
 
@@ -16,7 +16,7 @@ The project's final model is the published EchoRouter: release 1.3.1, weights `C
 | Code | this repository. The [README](../../README.md) has the installation and the commands |
 | Weights | Hugging Face Hub, `WilliamQiu123/echo-view-routing`. One folder per seed, `C2_s0/`, `C2_s1/` and `C2_s2/`, each with `model.safetensors`. `decoder.json` at the top is the decoder setting of the ensemble. `echoview` downloads the weights on first use and checks their SHA-256 |
 | Start weights of stage 3 | the same Hub repository, `training/stage2_s*.pt` |
-| Archived release | DOI [10.5281/zenodo.24545393](https://doi.org/10.5281/zenodo.24545393) for release 1.3.1, and 10.5281/zenodo.24485965 for all versions |
+| Archived releases | The DOI [10.5281/zenodo.24485965](https://doi.org/10.5281/zenodo.24485965) stands for all versions and leads to the newest one. Each release from 1.2.1 on has a DOI of its own on that page; release 1.3.1 has 10.5281/zenodo.24545393 |
 
 ## Headline results
 
@@ -85,5 +85,5 @@ A rule that was committed beforehand compared single models and ensembles. The t
 
 ## Citing
 
-- Release 1.3.1 is archived with a DOI. Three things that this folder quotes were added to the main branch after that release and are not in its archive: the read of the test benchmark for `echoview classify` (786 of 800), [docs/ABLATIONS.md](../ABLATIONS.md), and this folder itself. For a number of the first two, cite the main branch at commit `787c9a1` or later. For this folder, cite the commit that added it or a later one.
+- Every release from 1.2.1 on is archived with a DOI. Three things that this folder quotes are in the archive from release 1.3.2 on, and not in that of release 1.3.1: the read of the test benchmark for `echoview classify` (786 of 800), [docs/ABLATIONS.md](../ABLATIONS.md), and this folder itself. Cite release 1.3.2 or a later one for them.
 - [README.md](README.md) in this folder has three rules for quoting a number.

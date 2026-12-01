@@ -24,4 +24,4 @@ This folder is for the members of the project who write its report. It gathers w
 
 1. **Call every MIMIC number agreement, never accuracy.** The reference there is the output of another view classifier, which has no A5C and no SC4C class.
 2. **Say that the EV9V test benchmark is not an untouched test set** wherever a number of it is quoted.
-3. **Round from the count when a number is a tie of its last digit.** STFM and ASFormer read 786 of the 800 single recordings of the test benchmark right, which is 98.25%. The comparison tables of this repository print it as 98.2%. Write 98.25% or the count.
+3. **Round from the count when a number is a tie of its last digit.** STFM and ASFormer read 786 of the 800 single recordings of the test benchmark right, which is 98.25%. The comparison tables of this repository printed it as 98.2% up to release 1.3.1 and give 98.3% from release 1.3.2 on. Write 98.25% or the count.
