@@ -4,6 +4,12 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- `preprocessing/`: the code of the project's two experiments on finding the ultrasound field in a recording, by Helena Li: the dynamic-pixel mask and the hybrid method (a fitted shape whose boundary FastSAM may move by a few pixels), with their runners, tests and configuration. The released model does not use them; its input is still the centre crop. The folder is outside the package, the wheel and the images, and has its own requirements. `preprocessing/README.md` says how to run them, `preprocessing/docs/evidence.json` holds the counts of the original runs over EV9V and of a check of this copy against their stored outputs (30 recordings per method, every mask and crop equal), and `preprocessing/docs/PROVENANCE.md` lists where each file comes from.
+- `preprocessing/scripts/compare_inputs.py`: one recording under the centre crop, the dynamic-pixel mask and the hybrid method, as one picture.
+- `preprocessing/scripts/fetch_fastsam.py`: downloads the FastSAM-s checkpoint from its publisher and puts it in place only when its SHA-256 is the recorded one. Ultralytics' code and checkpoint are AGPL-3.0 and are not part of this repository.
+
 ## [1.3.2] - 2026-12-01
 
 The model, its weights and its decoder are unchanged. This version adds one read of the test benchmark for `echoview classify`, studies on development data in four parts with the code and the training options they needed (`docs/ABLATIONS.md`), and a folder with what the project's report needs (`docs/report/`). Fifteen cells of the comparison tables were a tie of the last digit that had been rounded down, and are corrected: 786 of 800 is 98.3%, where 98.2% stood. No other number of release 1.3.1 changes.

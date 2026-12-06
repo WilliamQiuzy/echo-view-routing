@@ -1,0 +1,86 @@
+{
+ "what": "Counts behind preprocessing/README.md. No recording is named.",
+ "parity_2026_12_06": {
+  "what": "This folder's code on the project server against the stored outputs of the original runs, on 30 EV9V training recordings each, every tenth-or-so recording in sorted order.",
+  "hybrid": {
+   "recordings": 30,
+   "analysed": 30,
+   "same_crop": 30,
+   "same_segment_count": 30,
+   "segments": 35,
+   "segments_same_mask": 35,
+   "min_iou": 1.0,
+   "same_review_flag": 30,
+   "same_review_reasons": 30,
+   "same_fallbacks": 30
+  },
+  "dynamic_pixel": {
+   "recordings": 30,
+   "produced": 30,
+   "same_final_mask": 30,
+   "same_cleaned_mask": 30,
+   "min_iou": 1.0
+  }
+ },
+ "stored_full_runs": {
+  "what": "The original runs over all of EV9V in October 2026, as their own manifests and summaries count them.",
+  "hybrid_full_run": {
+   "recordings": 5138,
+   "analysis": {
+    "complete": 5131,
+    "failed": 7
+   },
+   "render": {
+    "complete": 5131,
+    "blocked": 7
+   },
+   "audit": {
+    "complete": 5131,
+    "pending": 7
+   },
+   "review_required": 1591,
+   "selected_geometry": {
+    "sector": 4488,
+    "trapezoid": 393,
+    "square": 54,
+    "rectangle": 78,
+    "truncated_sector": 118,
+    "unknown": 7
+   },
+   "recordings_by_fallback": {
+    "geometry_fallback": 1204,
+    "none": 3927
+   }
+  },
+  "dynamic_pixel_full_run": {
+   "total_clips": 5138,
+   "total_frames": 910579,
+   "counts": {
+    "extraction_failure": 0,
+    "suspected_bad_extraction": 4305,
+    "no_large_omission_flag": 833
+   },
+   "complete": true,
+   "settings": {
+    "threshold": 12,
+    "max_frames": 64,
+    "opening": [
+     3,
+     3
+    ],
+    "closing": [
+     5,
+     5
+    ],
+    "iterations": 1,
+    "qa_flags": {
+     "low_motion": 0.1,
+     "dark": 0.05,
+     "total_missing": 0.15,
+     "contiguous_missing": 0.05,
+     "small_native_mask": 0.1
+    }
+   }
+  }
+ }
+}

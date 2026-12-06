@@ -215,6 +215,7 @@ Stage 3 needs a GPU with 32 GB of memory. On a machine that can be switched off,
 | `docs/` | data, evaluation and training in detail |
 | `tests/` | unit tests and parity tests against the research code |
 | `tools/` | `render_demo.py` for the animations above, and maintainers' scripts: building the Hub folder, exporting definitions from the research code |
+| `preprocessing/` | experiments on finding the ultrasound field (a dynamic-pixel mask, and a hybrid of a fitted shape and FastSAM), by Helena Li. Not used by the released model and not part of the package; see [preprocessing/README.md](preprocessing/README.md) |
 | `requirements.txt`, `requirements-dev.txt` | the pinned versions the project was checked with |
 | `Dockerfile` | the image: the package on top of the pinned requirements |
 

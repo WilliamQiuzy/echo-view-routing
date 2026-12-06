@@ -1,0 +1,10 @@
+# What the tests of this folder need: the pinned versions of requirements.txt without PyTorch (installed as a CPU build) and without Ultralytics (no test loads FastSAM).
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+scikit-image==0.26.0
+scipy==1.18.1
+pillow==13.0.0      # the original environment had 12.3.0; versions before 13.0 have known decoder vulnerabilities (see SECURITY.md)
+PyYAML==6.0.3
+nibabel==5.4.2
+matplotlib==3.11.2
+pytest

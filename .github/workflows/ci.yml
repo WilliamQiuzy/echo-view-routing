@@ -36,3 +36,24 @@ jobs:
         run: ruff check src tests tools
       - name: Tests
         run: pytest --cov=echoview --cov-report=term-missing
+
+  preprocessing:
+    name: Preprocessing experiments
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: preprocessing/requirements-test.txt
+      - name: Install (FFmpeg, CPU build of PyTorch, no FastSAM)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r preprocessing/requirements-test.txt
+          pip install --no-deps -e .
+      - name: Tests
+        working-directory: preprocessing
+        run: pytest

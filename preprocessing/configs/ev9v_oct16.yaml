@@ -1,0 +1,87 @@
+# Paths resolve relative to repository root (the parent of configs/).
+input_root: data/ev9v # Relative to this folder's parent; an absolute path is taken as it is.
+output_root: ev9v_processed_oct16
+review_root: ev9v_oct16_nonregular
+expected_video_count: 5138 # Audit reports dataset incompleteness if count differs.
+checkpoint: FastSAM-s.pt # Existing frozen V2 checkpoint; no automatic download.
+checkpoint_sha256: c9f78716a81c7aff0d608ccc73e1b82ab3aaad86005049f6a92106a0be6d0844 # Recorded V2 pilot provenance; checked before model load.
+device: auto # auto chooses CUDA if available, otherwise CPU.
+batch_size: 1 # FastSAM images per model call; one model per process.
+half: false # Frozen V2 FP32 default; optional CUDA FP16 requires later validation.
+image_size: 512 # Frozen V2 FastSAM inference size; masks restored to native size.
+confidence: 0.25 # Frozen V2 candidate extraction threshold, not selection priority.
+sample_size: 30 # Mandatory N_sample=min(N_frames,30).
+sampling_method: equally_spaced # Complete range with exact first/middle/final anchors.
+seed: 325 # Frozen geometry RANSAC seed.
+dynamic_threshold: 12 # Immutable V2 temporal max-min threshold; never autotuned.
+positive_point_count: 12 # Spatial farthest-point sampling in eroded support.
+negative_point_count: 26 # Outside conservative prior; named UI zones and corners.
+positive_erosion_pixels: 3 # Keep positives away from uncertain boundaries.
+loose_box_margin: 0.15 # Expand dynamic bounds per side and include fitted prior.
+ui_regions: # Normalized [left,top,right,bottom]; visible evidence outside protected core.
+  depth_scale: [[0.915, 0.10, 0.97, 0.96]]
+  upper_right_ui: [[0.69, 0.12, 0.91, 0.31]]
+  other: [[0, 0.05, 0.10, 0.60], [0.05, 0, 0.95, 0.10], [0, 0.955, 1, 1]]
+candidate_weights: # Signed additive weights; V2 terms retained; confidence tiny.
+  weighted_dynamic_coverage: 0.23
+  coarse_geometry_agreement: 0.26
+  positive_point_coverage: 0.18
+  largest_component_ratio: 0.08
+  temporal_agreement: 0.15
+  area_plausibility: 0.10
+  negative_point_inclusion: -0.50
+  prompt_UI_leakage: -0.50
+  outside_prior_fraction: -0.70
+  far_outside_fraction: -0.80
+  appendage_penalty: -0.80
+  FastSAM_model_confidence: 0.005
+candidate_hard_gates: # Additional gates never override frozen V2 rejection.
+  min_area: 0.08 # Minimum fraction of native image.
+  max_area: 0.85 # Reject near-full-frame candidates.
+  min_score: 0.48 # Minimum composite score.
+  min_dynamic_recall: 0.80 # Fraction of reliable dynamic support retained.
+  max_negative: 0.15 # Maximum negative-point inclusion.
+  max_ui: 0.04 # Maximum mask-area fraction overlapping visible UI.
+  max_outside: 0.30 # Maximum mask fraction outside fitted prior.
+  max_far_outside: 0.025 # Frozen V2 distant leakage gate.
+temporal_top_k: 5 # Maximum valid candidates retained per sampled frame.
+temporal_weights: # V2 Viterbi IoU plus explicit transition penalties.
+  iou: 0.35
+  area_change: 0.05
+  geometry_change: 0.05
+  boundary_change: 0.05
+layout_window_radius: 2 # Frozen V2 centered five-sample geometry windows.
+layout_iou: 0.55 # Persistent V2 geometry change threshold.
+unstable_iou_threshold: 0.50 # Below this selected-mask agreement requires review.
+geometry_weights: # Penalized family comparison, each component recorded.
+  v2_geometry_score: 1.0
+  dynamic_support_coverage: 0.10
+  FastSAM_mask_agreement: 0.05
+  lateral_boundary_residual: -0.05
+  distal_boundary_residual: -0.05
+  temporal_consistency: 0.02
+  UI_overlap: -0.50
+  outside_prior_leakage: -0.10
+  area_plausibility: 0.02
+geometry_confidence_threshold: 0.75 # Heuristic score, not calibrated probability.
+geometry_margin_threshold: 0.025 # Small best/runner-up family separation -> review.
+square_aspect_ratio: [0.90, 1.10] # Inclusive rectangle width/height subtype interval.
+boundary_refinement_width: 3 # Native pixels; V2 protects interior beyond this band.
+consensus_threshold: 0.5 # V2 consensus probability threshold.
+crop_margin_percentage: 0.05 # Per side of union-mask bounding box.
+minimum_crop_margin_pixels: 4 # Minimum per-side native margin.
+output_size: 224 # Required square output width/height.
+interpolation_down: INTER_AREA # Protocol constant, validated at load.
+interpolation_up: INTER_LINEAR # Protocol constant, validated at load.
+interpolation_mask: INTER_NEAREST # Protocol constant, validated at load.
+output_codec: libx264 # H.264 via FFmpeg; unsupported encoder fails explicitly.
+output_crf: 18 # H.264 quality; output pixel format fixed to yuv420p, audio omitted.
+ffmpeg: ffmpeg # Executable path/name, resolved by subprocess at runtime.
+ffprobe: ffprobe # Container metadata only during discovery.
+fps_tolerance: 0.01 # Absolute frames/second tolerance.
+duration_tolerance_seconds: 0.02 # Audit also allows one source frame of rounding.
+link_mode: auto # auto=hardlink then symlink; alternatives hardlink/symlink/copy.
+copy_fallback: false # Opt in to copying if configured linking methods fail.
+qc_output_level: lightweight # lightweight or debug; review cases always detailed.
+debug_video_ids: [] # Explicit IDs for all candidate-mask PNGs.
+logging_level: INFO # Python logging level; flushed after every video.
