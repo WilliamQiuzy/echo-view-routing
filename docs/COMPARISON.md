@@ -252,18 +252,18 @@ Segment F1 at 50% with the project's matching, multi streams. EchoRouter scores 
 
 ### Every row
 
-Bold marks the best value among the rows as published, with the project's decoder, and EchoRouter without its decoder. It is by the value alone and claims no difference.
+Bold with an underline marks the best value among the rows as published, with the project's decoder, and EchoRouter without its decoder. It is by the value alone and claims no difference.
 
 | Row | What it is | Segment F1 at 50%, multi | Segment F1 at 50%, pairs | Edit | Piece midpoint | Wrong samples | Cut precision | Cut recall | Cut distance (s) | Recordings: accuracy | Macro-F1 | A5C recall |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| EchoRouter | as published | **0.909** | 0.985 | **91.4** | 93.7% | 9.4% | 0.934 | 0.937 | 0.153 | 98.1% | 0.956 | **95.0%** |
-| EchoViewCLIP | as published | 0.867 | 0.989 | 89.0 | 92.9% | 11.2% | 0.851 | 0.953 | 0.183 | **98.9%** | **0.972** | 92.5% |
+| EchoRouter | as published | <ins>**0.909**</ins> | 0.985 | <ins>**91.4**</ins> | 93.7% | 9.4% | 0.934 | 0.937 | 0.153 | 98.1% | 0.956 | <ins>**95.0%**</ins> |
+| EchoViewCLIP | as published | 0.867 | 0.989 | 89.0 | 92.9% | 11.2% | 0.851 | 0.953 | 0.183 | <ins>**98.9%**</ins> | <ins>**0.972**</ins> | 92.5% |
 | STFM | as published | 0.859 | 0.971 | 88.1 | 92.9% | 12.0% | 0.812 | 0.879 | 0.252 | 98.3% | 0.960 | 87.5% |
-| ASFormer | as published | 0.856 | 0.981 | 87.2 | 91.0% | **9.0%** | 0.869 | 0.942 | 0.013 | 98.3% | 0.956 | 77.5% |
-| EchoPrime per frame | as published | 0.496 | 0.743 | 54.9 | 89.6% | 12.1% | 0.357 | **0.974** | 0.017 | 97.9% | 0.943 | 67.5% |
-| EchoViewCLIP + decoder | with the project's decoder | 0.884 | **0.993** | 90.1 | 92.9% | 11.1% | 0.877 | 0.955 | 0.184 | 98.8% | 0.969 | 90.0% |
-| EchoPrime + decoder | with the project's decoder | 0.851 | 0.988 | 85.0 | 88.3% | 11.9% | **0.945** | 0.900 | **0.005** | 97.9% | 0.943 | 67.5% |
-| EchoRouter, no decoder | without the decoder | 0.874 | 0.975 | 89.5 | **94.0%** | 9.1% | 0.848 | 0.955 | 0.163 | 98.4% | 0.960 | 92.5% |
+| ASFormer | as published | 0.856 | 0.981 | 87.2 | 91.0% | <ins>**9.0%**</ins> | 0.869 | 0.942 | 0.013 | 98.3% | 0.956 | 77.5% |
+| EchoPrime per frame | as published | 0.496 | 0.743 | 54.9 | 89.6% | 12.1% | 0.357 | <ins>**0.974**</ins> | 0.017 | 97.9% | 0.943 | 67.5% |
+| EchoViewCLIP + decoder | with the project's decoder | 0.884 | <ins>**0.993**</ins> | 90.1 | 92.9% | 11.1% | 0.877 | 0.955 | 0.184 | 98.8% | 0.969 | 90.0% |
+| EchoPrime + decoder | with the project's decoder | 0.851 | 0.988 | 85.0 | 88.3% | 11.9% | <ins>**0.945**</ins> | 0.900 | <ins>**0.005**</ins> | 97.9% | 0.943 | 67.5% |
+| EchoRouter, no decoder | without the decoder | 0.874 | 0.975 | 89.5 | <ins>**94.0%**</ins> | 9.1% | 0.848 | 0.955 | 0.163 | 98.4% | 0.960 | 92.5% |
 | EchoViewCLIP + released numbers | released numbers carried over | 0.867 | 0.957 | 86.0 | 89.6% | 13.4% | 0.922 | 0.868 | 0.184 | 98.6% | 0.966 | 87.5% |
 | STFM + released numbers | released numbers carried over | 0.100 | 0.753 | 27.4 | 44.8% | 50.3% | 1.000 | 0.003 | 0.500 | 98.4% | 0.963 | 90.0% |
 | ASFormer + released numbers | released numbers carried over | 0.883 | 0.985 | 89.4 | 91.0% | 9.0% | 0.932 | 0.934 | 0.013 | 98.3% | 0.956 | 77.5% |
